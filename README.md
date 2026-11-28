@@ -6,13 +6,16 @@ Connects Tasker 6.8.0-beta's internal AI Helper tools directly to VS Code / Curs
 - `tasker_bridge_server.py` — Runs the OpenAI-compatible Custom Provider (`/v1/models`, `/v1/chat/completions`) + HTTP MCP (`/mcp`) + bridge control API (`/bridge/*`).
 - `tasker_mcp_stdio.py` — Stdio MCP wrapper for IDEs (auto-starts `tasker_bridge_server.py` if needed).
 - `start_bridge.ps1` — Sets up `adb reverse tcp:8765 tcp:8765` and starts the bridge server.
+- `start_bridge.bat` — Windows batch launcher (double-click or run `.\start_bridge.bat`) that bypasses PowerShell execution-policy restrictions.
 
 ## Quick Setup
 
 ### 1. Start the Bridge + ADB Tunnel
+Double-click `start_bridge.bat` or run:
 ```powershell
-powershell -ExecutionPolicy Bypass -File C:\Users\Sohan\Downloads\Tasker\tasker-mcp-bridge\start_bridge.ps1 -Device 192.168.1.4:5555
+.\start_bridge.bat
 ```
+*(Or with a custom device/port: `.\start_bridge.bat 192.168.1.4:5555 8765`, or via PowerShell: `powershell -ExecutionPolicy Bypass -File C:\Users\Sohan\Downloads\Tasker\tasker-mcp-bridge\start_bridge.ps1 -Device 192.168.1.4:5555`.)*
 
 ### 2. Configure Tasker Custom Provider (on phone)
 In Tasker 6.8.0-beta:
