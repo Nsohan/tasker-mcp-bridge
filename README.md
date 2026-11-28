@@ -7,6 +7,7 @@ Connects Tasker 6.8.0-beta's internal AI Helper tools directly to VS Code / Curs
 - `tasker_mcp_stdio.py` — Stdio MCP wrapper for IDEs (auto-starts `tasker_bridge_server.py` if needed).
 - `start_bridge.ps1` — Sets up `adb reverse tcp:8765 tcp:8765` and starts the bridge server.
 - `start_bridge.bat` — Windows batch launcher (double-click or run `.\start_bridge.bat`) that bypasses PowerShell execution-policy restrictions.
+- `skills/tasker-mcp/SKILL.md` — Agent skill with workflow rules and Tasker MCP best practices.
 
 ## Quick Setup
 
